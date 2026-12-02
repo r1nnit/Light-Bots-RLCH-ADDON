@@ -1,0 +1,37 @@
+{
+  "id": "light-bots",
+  "name": "Light Bots",
+  "author": "r1nnit",
+  "version": "1.0.0",
+  "description": "For slower PCs: bots always get the newest game state and fewer of RLBot's large ball predictions, so they keep up with the game instead of falling behind. The bots and their strength don't change.",
+  "game": "0.2.0-beta.35",
+  "license": "MIT",
+  "url": "https://github.com/r1nnit/Light-Bots-RLCH-ADDON",
+  "main": "main.js",
+  "ui": [
+    "ui.js"
+  ],
+  "default": false,
+  "requires": [],
+  "conflicts": [],
+  "group": null,
+  "order": 100,
+  "menu": false,
+  "careers": [
+    "manager",
+    "player"
+  ],
+  "lang": {
+    "fr": {
+      "Light bots": "Bots légers",
+      "For slower PCs. Every bot gets the newest game state instead of a backlog of old ones, and fewer of RLBot's large ball predictions, so it keeps up with the game. The bots themselves and their strength don't change. Applies from the next match you launch.": "Pour les PC plus modestes. Chaque bot reçoit l'état de jeu le plus récent au lieu d'une file d'anciens, et moins des grosses prédictions de balle de RLBot, pour suivre le jeu. Les bots eux-mêmes et leur niveau ne changent pas. S'applique au prochain match lancé.",
+      "Ball predictions sent to each bot": "Prédictions de balle envoyées à chaque bot",
+      "30 a second": "30 par seconde",
+      "60 a second": "60 par seconde",
+      "All (up to 120)": "Toutes (jusqu'à 120)",
+      "30 is lightest and is enough for the bots to play well. Pick All to send every one, as without this addon.": "30 est le plus léger et suffit pour que les bots jouent bien. Choisissez Toutes pour toutes les envoyer, comme sans cet addon.",
+      "Each match writes how often each bot was behind to {file}.": "Chaque match note dans {file} combien de fois chaque bot était en retard.",
+      "Could not save the Light bots setting.": "Impossible d'enregistrer le réglage Bots légers."
+    }
+  }
+}
