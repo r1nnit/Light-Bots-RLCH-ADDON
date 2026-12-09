@@ -88,6 +88,13 @@ module.exports = function (hub) {
     } catch (e) { /* no log yet */ }
   }
 
+  // CPU threads and memory as the match starts - for reading the per-bot numbers.
+  function pcLine() {
+    const os = require("os");
+    const gb = (b) => (b / 1073741824).toFixed(1).replace(/\.0$/, "");
+    return "PC: " + os.cpus().length + " CPU threads, " + gb(os.totalmem()) + " GB RAM (" + gb(os.freemem()) + " GB free)";
+  }
+
   function carLabel(car, i) {
     const side = Number(car.team) === 1 ? "Orange" : "Blue";
     return side + " " + (car.name || "bot " + (i + 1));
@@ -110,7 +117,7 @@ module.exports = function (hub) {
     if (!fs.existsSync(script)) throw new Error("lite.py is missing from the addon folder");
     fs.appendFileSync(log, "\n=== " + new Date().toISOString().replace("T", " ").slice(0, 19) + " - match with " +
       spec.cars.length + " cars, ball predictions " + (s.predictions || "all") + " a second" +
-      (humans.length ? "" : ", no human") + " ===\n", "utf8");
+      (humans.length ? "" : ", no human") + " ===\n" + pcLine() + "\n", "utf8");
     let done = 0;
     const cars = spec.cars.map((car, i) => {
       if (String(car.type || "rlbot").toLowerCase() !== "rlbot" || !car.botToml) return car;

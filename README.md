@@ -20,6 +20,8 @@ RLBot sends as fast as it comes, so RLBot's queue never fills, and passes it on 
   newest one, so it always acts on the game as it is now.
 - **Fewer ball predictions:** 30 a second by default (60, or all of them, in the Setup tab), the newest each time.
   Bots look the ball up by game time, so 30 a second is plenty.
+- **One game state at a time:** a bot that answers every game state gets the next one once it has answered (at most
+  50 ms later), so game states can't pile up out of sight in the network buffer.
 - Everything else goes through whole and in order, and everything the bots send reaches RLBot untouched.
 - The bots themselves, their strength and the game's own relay are not changed. Training drills and free play are left alone.
 
@@ -28,11 +30,13 @@ RLBot sends as fast as it comes, so RLBot's queue never fills, and passes it on 
 Setup tab → **Light bots** → *Ball predictions sent to each bot*: **30 a second** (default) / 60 a second / All.
 Applies from the next match you launch.
 
-## Checking it
+## Checking it (and reporting a problem)
+The log is `rl-career-hub (AppData)\rlbot\light-bots\light-bots.log`. For each match it has:
+- **A PC line:** CPU threads and memory as the match starts.
+- **Every minute, per bot:** inputs a second (a bot that keeps up sends about 120); **replies**, how long the bot takes to think about a game state (average, 95% within, slowest; one Rocket League tick is 8.3 ms); the longest a game state waited to reach the bot; and how many game states were skipped (the newest sent instead).
+- **At the end, per bot, a verdict:** `kept up`; `kept up, but N% of game states arrived together...` (the PC was busy, not the bot); or `BEHIND: the bot needs longer than a tick to think...`, which means that bot is too heavy for the PC.
 
-- Each match writes, per bot, how many game states were skipped as stale and how many ball predictions were sent, to
-  `rl-career-hub (AppData)\rlbot\light-bots\light-bots.log`.
-- In the game's own diagnostics, the *"outbound message queue is full"* warnings should be gone.
+Asking for help? Send the log (and your CPU and RAM) after a match.
 
 ## How it works
 
@@ -46,11 +50,25 @@ It can't fix Rocket League itself running slowly (a low frame rate) or the game 
 
 - [RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager), BakkesMod and the game's career plugin (as for playing career games).
 
+## Changes
+
+- **1.1.0**: per-bot diagnostics in the log (reply times, inputs a second, waits, a verdict per bot); a bot that
+  answers every game state now gets the next one only once it has answered, so old game states can't pile up in the
+  network buffer.
+- **1.0.0**: first release.
+
 ## Install
 
 1. Download this repository (green **Code** button > **Download ZIP**) or the latest release.
 2. Put the `light-bots` folder in `Documents\RLC Hub Addon Manager\addons`.
 3. Restart RLC Hub Addon Manager, then turn **Light Bots** on when you create a career (or add it from the Setup tab).
+
+## Update from an older version
+
+1. Close RLC Hub Addon Manager.
+2. In `Documents\RLC Hub Addon Manager\addons`, delete the old `light-bots` folder.
+3. Put the new `light-bots` folder from the release zip in its place.
+4. Start RLC Hub Addon Manager again. Your settings and saves are kept.
 
 ## License
 

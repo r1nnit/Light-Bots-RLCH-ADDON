@@ -16,6 +16,8 @@ What this does
     always acts on the game as it is now;
   - ball predictions are sent 30 a second by default (60, or all of them, in the Setup tab), the newest each time.
     Bots look the ball up by game time, so 30 a second is plenty.
+- A bot that answers every game state gets the next one once it has answered (at most 50 ms later), so game
+  states can't pile up out of sight in the network buffer.
 - Everything else goes through whole and in order, and everything the bots send goes to RLBot untouched.
 - The bots themselves, their strength, their delays and the game's own relay are not changed.
 
@@ -23,10 +25,14 @@ Settings
 - Setup tab, "Light bots": ball predictions sent to each bot: 30 a second (default) / 60 a second / All.
   Applies from the next match you launch.
 
-Checking it
-- Each match writes, per bot, how many game states were skipped as stale and how many ball predictions were sent,
-  to rl-career-hub (AppData)\rlbot\light-bots\light-bots.log (and a line each minute a bot was behind).
-- In the game's own diagnostics, the "outbound message queue is full" warnings should be gone.
+Checking it (and reporting a problem)
+- The log is rl-career-hub (AppData)\rlbot\light-bots\light-bots.log. For each match: a PC line (CPU threads,
+  memory); every minute, per bot: inputs a second (about 120 when it keeps up), replies (how long the bot takes to
+  think about a game state - average, 95% within, slowest; a tick is 8.3 ms), the longest a game state waited to
+  reach the bot, and game states skipped; at the end, per bot, a verdict: "kept up", "kept up, but N% of game states
+  arrived together" (the PC was busy, not the bot) or "BEHIND: the bot needs longer than a tick to think" (that bot
+  is too heavy for the PC).
+- Asking for help? Send the log (and your CPU and RAM) after a match.
 
 How it works
 - Before each career match, the addon copies the game's match file (rlbot_match.json) and each bot's settings file
