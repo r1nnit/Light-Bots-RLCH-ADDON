@@ -2,7 +2,7 @@
   "id": "light-bots",
   "name": "Light Bots",
   "author": "r1nnit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "For slower PCs: bots always get the newest game state and fewer of RLBot's large ball predictions, so they keep up with the game instead of falling behind. The bots and their strength don't change.",
   "game": "0.2.0-beta.35",
   "license": "MIT",

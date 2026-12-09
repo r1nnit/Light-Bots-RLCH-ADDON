@@ -52,6 +52,7 @@ It can't fix Rocket League itself running slowly (a low frame rate) or the game 
 
 ## Changes
 
+- **1.1.1**: timings use Windows' precise clock (they were rounded to 15.6 ms, so every bot looked behind, and "60 a second" ball predictions only reached about 30); log lines from different bots no longer get mixed up.
 - **1.1.0**: per-bot diagnostics in the log (reply times, inputs a second, waits, a verdict per bot); a bot that
   answers every game state now gets the next one only once it has answered, so old game states can't pile up in the
   network buffer.
