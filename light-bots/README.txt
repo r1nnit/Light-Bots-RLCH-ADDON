@@ -1,5 +1,5 @@
 Light Bots - an RLC Hub Addon Manager addon
-By r1nnit - for RL Career Hub 0.2.0-beta.35 and later - manager and player careers - MIT license
+By r1nnit - for RL Career Hub 0.2.0-beta.38 - manager and player careers - MIT license
 
 For slower PCs (8 GB of RAM, an older CPU) where the bots fall behind the game and play badly or hardly at all.
 
